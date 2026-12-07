@@ -1,6 +1,6 @@
 # sessão. — um streaming que acaba com a indecisão
 
-> Case de UX/UI e front-end por **Isabelly Swiecik**. Conceito de redesign: marca, títulos e sinopses são **fictícios**.
+> Projeto pessoal de **Isabelly Swiecik**, com design e código. A marca, os filmes e as séries são inventados.
 
 **[Ver o app no ar](https://sessao-alpha.vercel.app)** · [Portfólio](https://isabellyswiecik.netlify.app) · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik)
 

@@ -60,23 +60,21 @@ export default function App() {
   return (
     <div className={`layout ${settings.reduceMotion ? 'calm' : ''}`}>
       <aside className="case" aria-label="Sobre este projeto">
-        <p className="eyebrow">Case de UX/UI · conceito</p>
+        <p className="eyebrow">Projeto pessoal</p>
         <h2>
-          Um streaming que acaba com a <em>indecisão</em>.
+          sessão<em>.</em>
         </h2>
         <p>
-          Em apps de streaming, a gente gasta mais tempo rolando o catálogo do que assistindo. O sessão. troca dez
-          fileiras por uma pergunta: como você quer se sentir e quanto tempo tem?
+          Sabe quando você abre o streaming, rola, rola, e acaba não vendo nada? Quis testar outro jeito: o app
+          pergunta como você quer se sentir e quanto tempo tem, e te mostra uma opção só.
         </p>
-        <ul>
-          <li>Uma sugestão por vez, sempre com o motivo.</li>
-          <li>"Continuar" mostra só o que falta pouco.</li>
-          <li>Cada título diz a que horas termina.</li>
-          <li>Próximo episódio automático vem desligado.</li>
-        </ul>
-        <p className="case__note">Marca, títulos e sinopses são fictícios.</p>
+        <p>
+          Também coloquei a que horas cada coisa termina e deixei o próximo episódio automático desligado.
+        </p>
+        <p className="case__note">Fiz o design e o código. A marca e os títulos são inventados.</p>
         <p className="case__by">
-          Design e código por <strong>Isabelly Swiecik</strong> ·{' '}
+          <strong>Isabelly Swiecik</strong> ·{' '}
+          <a href="https://isabellyswiecik.vercel.app">Portfólio</a> ·{' '}
           <a href="https://github.com/isabellyvss">GitHub</a> ·{' '}
           <a href="https://www.linkedin.com/in/isabellyswiecik">LinkedIn</a>
         </p>
