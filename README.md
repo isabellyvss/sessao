@@ -2,7 +2,7 @@
 
 > Case de UX/UI e front-end por **Isabelly Swiecik**. Conceito de redesign: marca, títulos e sinopses são **fictícios**.
 
-**[Ver o app no ar](https://SEU-LINK.vercel.app)** · [Portfólio](https://isabellyswiecik.netlify.app) · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik)
+**[Ver o app no ar](https://sessao-alpha.vercel.app)** · [Portfólio](https://isabellyswiecik.netlify.app) · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik)
 
 ![Tela inicial do sessão.](./docs/preview.png)
 
@@ -67,7 +67,7 @@ Abra o endereço que aparecer no terminal (normalmente `http://localhost:5173`).
 1. Suba este repositório no GitHub.
 2. Na Vercel, clique em **Add New → Project** e importe o repositório.
 3. A Vercel detecta o Vite sozinha. Clique em **Deploy**.
-4. Troque o `SEU-LINK` lá em cima pelo endereço gerado.
+4. Pronto: o endereço gerado é o link do app.
 
 ## Estrutura
 
