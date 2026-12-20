@@ -2,7 +2,7 @@
 
 > Projeto pessoal de **Isabelly Swiecik**, com design e código. A marca, os filmes e as séries são inventados.
 
-**[Ver o app no ar](https://sessao-alpha.vercel.app)** · [Portfólio](https://isabellyswiecik.netlify.app) · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik)
+**[Ver o app no ar](https://sessao-alpha.vercel.app)** · [Portfólio](https://isabellyswiecik.vercel.app) · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik)
 
 ![Tela inicial do sessão.](./docs/preview.png)
 
@@ -46,6 +46,8 @@ O app responde com **uma sugestão só, sempre com o motivo**. Não gostou? Um t
 
 - Botões e controles reais, navegáveis por teclado (Tab, Enter, Espaço, Esc).
 - Seletores com `role="radiogroup"` e estados anunciados (`aria-checked`, `aria-pressed`, `aria-live`).
+- Nos seletores de sensação e tempo, as setas trocam a opção (Home e End vão para a primeira e a última), e o Tab pula o grupo inteiro de uma vez.
+- Quando os detalhes ou o player abrem, o foco vai para dentro deles, o Tab não escapa para a tela de trás e, ao fechar, o foco volta para onde você estava.
 - Áreas de toque de pelo menos 44 px e contraste alto.
 - Respeita `prefers-reduced-motion`, e o perfil tem a opção "Menos animações".
 
@@ -76,6 +78,7 @@ src/
   App.jsx            navegação, estado global, lista e preferências
   data.js            catálogo fictício e regras de sugestão
   storage.js         leitura e gravação segura no navegador
+  useDialog.js       foco e teclado nos painéis (detalhes e player)
   styles.css         visual, layout e animações
   components/
     Home.jsx         pergunta + sugestão + continuar

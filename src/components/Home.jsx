@@ -10,6 +10,24 @@ function greeting(d = new Date()) {
   return 'Boa noite';
 }
 
+// Setas, Home e End trocam a opção dentro de um grupo de escolha única,
+// como num radio de verdade. Só a opção marcada fica no Tab.
+const STEP = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+
+function radioKeys(items, current, onSelect) {
+  return (e) => {
+    const n = items.length;
+    let i = items.findIndex((x) => x.id === current);
+    if (e.key in STEP) i = (i + STEP[e.key] + n) % n;
+    else if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = n - 1;
+    else return;
+    e.preventDefault();
+    onSelect(items[i].id);
+    e.currentTarget.querySelectorAll('[role="radio"]')[i]?.focus();
+  };
+}
+
 export default function Home({ name, onOpen, onPlay }) {
   const [mood, setMood] = useState('rir');
   const [time, setTime] = useState('curto');
@@ -39,13 +57,19 @@ export default function Home({ name, onOpen, onPlay }) {
           {greeting()}, {name}. <span>Como você quer se sentir hoje?</span>
         </h1>
 
-        <div className="chips" role="radiogroup" aria-label="Como você quer se sentir">
+        <div
+          className="chips"
+          role="radiogroup"
+          aria-label="Como você quer se sentir"
+          onKeyDown={radioKeys(MOODS, mood, choose(setMood))}
+        >
           {MOODS.map((m) => (
             <button
               key={m.id}
               type="button"
               role="radio"
               aria-checked={mood === m.id}
+              tabIndex={mood === m.id ? 0 : -1}
               className={`chip ${mood === m.id ? 'is-on' : ''}`}
               onClick={() => choose(setMood)(m.id)}
             >
@@ -56,13 +80,19 @@ export default function Home({ name, onOpen, onPlay }) {
         </div>
 
         <p className="label">Quanto tempo você tem?</p>
-        <div className="segmented" role="radiogroup" aria-label="Tempo disponível">
+        <div
+          className="segmented"
+          role="radiogroup"
+          aria-label="Tempo disponível"
+          onKeyDown={radioKeys(TIMES, time, choose(setTime))}
+        >
           {TIMES.map((t) => (
             <button
               key={t.id}
               type="button"
               role="radio"
               aria-checked={time === t.id}
+              tabIndex={time === t.id ? 0 : -1}
               className={time === t.id ? 'is-on' : ''}
               onClick={() => choose(setTime)(t.id)}
             >

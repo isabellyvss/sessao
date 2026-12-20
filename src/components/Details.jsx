@@ -1,26 +1,21 @@
-import { useEffect } from 'react';
 import { byId, endsAt, formatMinutes, MOODS } from '../data.js';
 import Icon from './Icon.jsx';
 import Poster from './Poster.jsx';
+import { useDialog } from '../useDialog.js';
 
 export default function Details({ id, inList, onToggleList, onPlay, onClose, showEnd = true }) {
   const item = byId(id);
-
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const dialogRef = useDialog(onClose);
 
   if (!item) return null;
   const mood = MOODS.find((m) => m.id === item.mood);
 
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label={item.title}>
-      <button type="button" className="sheet__backdrop" onClick={onClose} aria-label="Fechar" />
+    <div className="sheet" role="dialog" aria-modal="true" aria-label={item.title} ref={dialogRef}>
+      <button type="button" className="sheet__backdrop" onClick={onClose} aria-label="Fechar" tabIndex={-1} />
       <div className="sheet__panel">
         <div className="sheet__hero" style={{ '--poster': item.color }}>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Voltar">
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="Voltar" data-autofocus>
             <Icon name="back" />
           </button>
           <Poster item={item} size="lg" />
